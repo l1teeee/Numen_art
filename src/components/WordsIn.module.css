@@ -1,0 +1,21 @@
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.21em;
+}
+
+.word {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.words[data-visible] .word {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    opacity: 1;
+    transition: none;
+  }
+}

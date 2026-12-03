@@ -1,0 +1,23 @@
+/* Positioned so its blocks paint over the sticky page intro they scroll across. */
+.stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  padding-top: 50px;
+}
+
+.flush {
+  padding-top: 0;
+}
+
+@media (min-width: 768px) {
+  .stack {
+    gap: 200px;
+    padding-top: 200px;
+  }
+
+  .flush {
+    padding-top: 0;
+  }
+}

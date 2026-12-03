@@ -1,0 +1,46 @@
+/* Positioned so it paints over the sticky headline it scrolls across. */
+.reel {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: rgb(0 0 0 / 0.4);
+}
+
+/* The outgoing clip stays opaque under the incoming one until its fade ends, so the ground never shows through. */
+.clip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0s linear 600ms;
+}
+
+.clipActive {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 600ms ease;
+}
+
+.tint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgb(0 0 0 / 0.05);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .reel {
+    aspect-ratio: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip,
+  .clipActive {
+    transition: none;
+  }
+}

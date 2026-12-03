@@ -1,0 +1,100 @@
+.page {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 120px;
+  pointer-events: none;
+}
+
+.piece {
+  width: min(56vh, 72vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.info {
+  width: calc(100% - var(--editorial-gap) * 2);
+  max-width: var(--editorial-width);
+  margin-inline: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+  padding-top: 81px;
+}
+
+.heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.picker {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 35px;
+  padding-inline: 10px;
+  border: 1px solid rgb(0 0 0 / 0.05);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: translateX(-50%);
+}
+
+.pick {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  background: none;
+  color: rgb(0 0 0 / 0.3);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: color 300ms ease;
+}
+
+.pick:hover,
+.pick[aria-pressed='true'] {
+  color: #000;
+}
+
+.pick:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+/* On a phone the clip sits low so it clears the text; a wide screen has room to centre it. */
+@media (min-width: 768px) {
+  .stage {
+    place-items: center;
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pick {
+    transition: none;
+  }
+}

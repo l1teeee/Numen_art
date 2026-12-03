@@ -1,0 +1,75 @@
+.slots {
+  width: calc(100% - var(--editorial-gap) * 2);
+  max-width: var(--editorial-width);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  min-width: 80px;
+  height: 35px;
+}
+
+.name {
+  grid-area: 1 / 1;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  animation: name-swap 7s ease-in-out var(--delay) infinite;
+}
+
+/* Half a cycle behind, so one name is always on screen. */
+.alternate {
+  animation-delay: calc(var(--delay) - 3500ms);
+}
+
+@keyframes name-swap {
+  0%,
+  40% {
+    opacity: 1;
+  }
+
+  50%,
+  90% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .slot:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .slot {
+    min-width: 100px;
+    height: 45px;
+  }
+
+  .name {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name {
+    animation: none;
+  }
+
+  .alternate {
+    display: none;
+  }
+}

@@ -1,0 +1,77 @@
+.track {
+  --track-inset: max(var(--editorial-gap), calc((100% - var(--editorial-width)) / 2));
+  display: flex;
+  gap: var(--editorial-gap);
+  margin: 0;
+  padding: 6px var(--track-inset);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--track-inset);
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Snapping fights a mouse drag, so only touch screens keep it. */
+@media (hover: none) {
+  .track {
+    scroll-snap-type: x mandatory;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .track {
+    cursor: grab;
+    user-select: none;
+  }
+
+  .track[data-dragging],
+  .track[data-dragging] .card {
+    cursor: grabbing;
+  }
+}
+
+.item {
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.media {
+  aspect-ratio: 3 / 4;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-weight: 500;
+}
+
+.style {
+  opacity: 0.4;
+}
+
+@media (min-width: 768px) {
+  .item {
+    flex-basis: 320px;
+  }
+}

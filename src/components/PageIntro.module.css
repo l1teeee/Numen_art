@@ -1,0 +1,36 @@
+/* Twice the visible height with the extra pulled back, so the headline stays pinned while the reel slides over it. */
+.intro {
+  --intro-height: 310px;
+  position: relative;
+  height: calc(var(--intro-height) * 2);
+  margin-bottom: calc(var(--intro-height) * -1);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: var(--intro-height);
+}
+
+.content {
+  width: calc(100% - var(--editorial-gap) * 2);
+  max-width: var(--editorial-width);
+  height: 100%;
+  margin-inline: auto;
+  padding-top: 81px;
+  padding-bottom: var(--editorial-gap);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.tall {
+  --intro-height: 380px;
+}
+
+@media (min-width: 768px) {
+  .tall {
+    --intro-height: 540px;
+  }
+}

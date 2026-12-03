@@ -2,6 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://art.delta-numen.com/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://art.delta-numen.com/work</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://art.delta-numen.com/about</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://art.delta-numen.com/contact</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>

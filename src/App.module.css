@@ -1,0 +1,8 @@
+/* Above the footer, which the end of the page slides off to reveal. */
+.main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #fff;
+}

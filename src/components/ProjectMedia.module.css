@@ -1,0 +1,19 @@
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #216895;
+  pointer-events: none;
+}
+
+.artwork svg {
+  display: block;
+  width: 42%;
+}

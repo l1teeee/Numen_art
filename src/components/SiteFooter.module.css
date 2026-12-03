@@ -1,0 +1,93 @@
+/* Stays put at the bottom of the screen while the page above slides off it. */
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  height: 500px;
+  background: #fff;
+  color: #000;
+}
+
+.content {
+  width: calc(100% - var(--editorial-gap) * 2);
+  max-width: var(--editorial-width);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--editorial-gap);
+}
+
+.columns {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--editorial-gap);
+}
+
+.place {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+}
+
+.placeName {
+  font-weight: 500;
+}
+
+.family {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.seal {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+}
+
+.sealSolid {
+  background: #000;
+  color: #fff;
+}
+
+.mark {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+.family:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .columns {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(48px, 20vw, 289px);
+  }
+
+}
+
+/* A pinned footer taller than the screen could never be read in full. */
+@media (max-height: 560px) {
+  .footer {
+    position: static;
+  }
+}
+

@@ -1,0 +1,18 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Each one only shows while its animation runs. */
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 250px;
+  object-fit: cover;
+  opacity: 0;
+}

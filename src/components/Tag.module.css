@@ -1,0 +1,59 @@
+/* Pulled left by its own padding so the resting label lines up with the text below it. */
+.tag {
+  display: inline-flex;
+  height: 28px;
+  margin-left: -10px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.action,
+.label {
+  border-radius: 14px;
+  transition: max-width 400ms cubic-bezier(0.16, 1, 0.3, 1), padding 400ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease, background-color 300ms ease, color 300ms ease;
+}
+
+.action {
+  max-width: 0;
+  padding-inline: 0;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  opacity: 0;
+}
+
+.label {
+  padding-inline: 10px;
+  color: rgb(0 0 0 / 0.3);
+}
+
+:global([data-tag-host]:has(:focus-visible)) .action {
+  max-width: 80px;
+  padding-inline: 10px;
+  opacity: 1;
+}
+
+:global([data-tag-host]:has(:focus-visible)) .label {
+  background: #000;
+  color: #fff;
+}
+
+@media (hover: hover) {
+  :global([data-tag-host]:hover) .action {
+    max-width: 80px;
+    padding-inline: 10px;
+    opacity: 1;
+  }
+
+  :global([data-tag-host]:hover) .label {
+    background: #000;
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action,
+  .label {
+    transition: none;
+  }
+}
