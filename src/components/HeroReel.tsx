@@ -8,13 +8,20 @@ const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
 export default function HeroReel() {
   const [allowVideo] = useState(() => !window.matchMedia(REDUCED_MOTION_QUERY).matches)
-  const [isMobile] = useState(() => window.matchMedia(MOBILE_QUERY).matches)
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia(MOBILE_QUERY).matches)
   const [activeIndex, setActiveIndex] = useState(0)
-  const [onScreen, setOnScreen] = useState(true)
+  const [onScreen, setOnScreen] = useState(false)
   const reelRef = useRef<HTMLDivElement>(null)
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
   const nextIndex = (activeIndex + 1) % HERO_CLIPS.length
   const loopsAlone = HERO_CLIPS.length === 1
+
+  useEffect(() => {
+    const viewport = window.matchMedia(MOBILE_QUERY)
+    const updateViewport = () => setIsMobile(viewport.matches)
+    viewport.addEventListener('change', updateViewport)
+    return () => viewport.removeEventListener('change', updateViewport)
+  }, [])
 
   useEffect(() => {
     const reel = reelRef.current
@@ -31,7 +38,7 @@ export default function HeroReel() {
         if (video.paused) playIfAllowed(video)
       } else if (!video.paused) video.pause()
     })
-  }, [activeIndex, onScreen, allowVideo])
+  }, [activeIndex, onScreen, allowVideo, isMobile])
 
   function showNextClip() {
     const video = videoRefs.current[nextIndex]
@@ -49,17 +56,17 @@ export default function HeroReel() {
             key={name}
             ref={(video) => { videoRefs.current[index] = video }}
             className={isActive ? `${styles.clip} ${styles.clipActive}` : styles.clip}
-            src={`/media/${file}.mp4`}
+            src={allowVideo ? `/media/${file}.mp4` : undefined}
             poster={`/media/${file}.jpg`}
             muted
             playsInline
             loop={loopsAlone}
-            preload={allowVideo && (isActive || index === nextIndex) ? 'auto' : 'none'}
+            preload={allowVideo && onScreen && (isActive || index === nextIndex) ? 'auto' : 'none'}
             onEnded={isActive ? showNextClip : undefined}
           />
         )
       })}
-      <div className={styles.tint} />
+      <div className={`${styles.tint} video-blur`} />
     </div>
   )
 }

@@ -4,7 +4,7 @@ import styles from './LoopingMedia.module.css'
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
-export default function LoopingMedia({ poster, video, className }: { poster: string; video?: string; className?: string }) {
+export default function LoopingMedia({ poster, video, blur, className }: { poster: string; video?: string; blur?: boolean; className?: string }) {
   const mediaRef = useRef<HTMLSpanElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
@@ -39,6 +39,7 @@ export default function LoopingMedia({ poster, video, className }: { poster: str
           onPlaying={() => setPlaying(true)}
         />
       )}
+      {video && blur && <span className="video-blur" aria-hidden="true" />}
     </span>
   )
 }

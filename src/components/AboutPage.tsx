@@ -30,7 +30,7 @@ export default function AboutPage() {
         <h1 className={styles.statement}><WordsIn text={HEADLINE} /></h1>
       </PageIntro>
       <div className={styles.sections}>
-        <LoopingMedia className={styles.wideMedia} poster="hero-ink" video="hero-ink" />
+        <LoopingMedia className={styles.wideMedia} poster="about-trace" video="about-trace" blur />
         <section className={styles.lead}>
           <h2 className={styles.statement}><WordsIn text={PROMISE} /></h2>
         </section>
@@ -58,7 +58,7 @@ export default function AboutPage() {
           </div>
           <ProjectNames />
         </section>
-        <LoopingMedia className={styles.wideMedia} poster="hero-smoke" video="hero-smoke" />
+        <LoopingMedia className={styles.wideMedia} poster="about-pulse" video="about-pulse" blur />
         <section className={styles.lead}>
           <h2 className={styles.statement}><WordsIn text="How a project moves." /></h2>
         </section>

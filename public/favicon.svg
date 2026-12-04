@@ -1,15 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .bg { fill: #0f0f0f; }
-    .n  { fill: #ffffff; }
-  </style>
-  <!-- Rounded background -->
-  <rect class="bg" width="32" height="32" rx="7"/>
-  <!-- N — geometric bold paths matching Plus Jakarta Sans proportions -->
-  <!-- Left stroke -->
-  <rect class="n" x="5.5" y="5.5" width="4" height="21"/>
-  <!-- Diagonal (top-right of left stroke → bottom-left of right stroke) -->
-  <polygon class="n" points="9.5,5.5 13.5,5.5 22.5,26.5 18.5,26.5"/>
-  <!-- Right stroke -->
-  <rect class="n" x="22.5" y="5.5" width="4" height="21"/>
+  <rect width="32" height="32" rx="7" fill="#0f0f0f"/>
+  <svg x="4" y="4" width="24" height="24" viewBox="14.8 16.14 88 88">
+    <path fill="#fff" fill-rule="evenodd" d="M 25 99 C 10 96 16 81 23 66 C 31 49 33 30 45 22 C 56 13 69 18 76 34 C 84 52 86 71 99 86 C 109 99 91 109 79 98 C 72 92 74 79 65 77 C 58 75 48 75 43 79 C 36 84 45 94 35 99 C 32 101 28 101 25 99 Z M 47 62 C 49 55 52 40 58 40 C 63 40 65 52 68 59 C 71 66 65 68 58 67 C 51 67 45 69 47 62 Z"/>
+  </svg>
 </svg>

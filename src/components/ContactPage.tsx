@@ -6,8 +6,8 @@ import styles from './ContactPage.module.css'
 
 // The clips a visitor can switch between; each name needs <clip>.mp4 and <clip>.jpg in public/media.
 const PIECES = [
-  { name: 'Smoke', clip: 'hero-smoke' },
-  { name: 'Ink', clip: 'hero-ink' },
+  { name: 'Orbit', clip: 'contact-orbit' },
+  { name: 'Weave', clip: 'contact-weave' },
   { name: 'Figure', clip: 'concepts-figure-mobile' },
 ]
 
@@ -18,7 +18,7 @@ export default function ContactPage() {
   return (
     <div className={styles.page}>
       <div className={styles.stage} aria-hidden="true">
-        <LoopingMedia key={piece.clip} className={styles.piece} poster={piece.clip} video={piece.clip} />
+        <LoopingMedia key={piece.clip} className={styles.piece} poster={piece.clip} video={piece.clip} blur />
       </div>
       <div className={styles.info}>
         <h1 className={styles.heading}><StudioLine as="span" /></h1>
