@@ -1,0 +1,45 @@
+.marquee {
+  overflow: hidden;
+}
+
+/* The list is doubled and the trailing padding equals the gap, so moving by half the track lands exactly on the start. */
+.track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  padding-right: 12px;
+  animation: marquee 70s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.poster {
+  display: block;
+  width: 105px;
+  height: 140px;
+  object-fit: cover;
+  background: #fff;
+}
+
+@media (hover: hover) {
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@media (min-width: 768px) {
+  .poster {
+    width: 150px;
+    height: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

@@ -17,7 +17,7 @@
   max-width: 0;
   padding-inline: 0;
   overflow: hidden;
-  background: #000;
+  background: var(--tag-color, #000);
   color: #fff;
   opacity: 0;
 }
@@ -34,7 +34,7 @@
 }
 
 :global([data-tag-host]:has(:focus-visible)) .label {
-  background: #000;
+  background: var(--tag-color, #000);
   color: #fff;
 }
 
@@ -46,7 +46,7 @@
   }
 
   :global([data-tag-host]:hover) .label {
-    background: #000;
+    background: var(--tag-color, #000);
     color: #fff;
   }
 }

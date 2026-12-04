@@ -64,12 +64,10 @@ export function getProjectByName(name: string): Project {
   return project
 }
 
-// The rows of the home, in page order. Every other project goes to its "More work" list.
+// The rows of the home, in page order.
 const FEATURED_NAMES = ['nature', 'Studio Viu', 'tqmcoffee', 'Solar', 'people', 'CRETE']
 
 export const FEATURED_PROJECTS: Project[] = FEATURED_NAMES.map(getProjectByName)
-
-export const MORE_PROJECTS = PROJECTS.filter((project) => !FEATURED_NAMES.includes(project.name))
 
 export const STYLE_GROUPS: StyleGroup[] = ['Organic', 'Luminous', 'Geometric', 'Digital']
 

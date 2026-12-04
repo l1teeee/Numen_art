@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import BiomorphicMark from './BiomorphicMark'
 import RouteLink from './RouteLink'
+import type { NavInk } from './navTone'
 import { usePath } from './router'
 import styles from './SiteNav.module.css'
 
@@ -11,10 +13,16 @@ const NAV_LINKS: { label: string; to: string }[] = [
   { label: 'Contact', to: '/contact' },
 ]
 const COLLAPSE_AFTER_VIEWPORTS = 0.5
+// Centre line of the pill: 18px top gap plus half of its 38px height.
+const NAV_LINE_Y = 37
+const TOP_RESET_PX = 40
 
 export default function SiteNav() {
   const path = usePath()
   const [collapsed, setCollapsed] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+  const [toneColor, setToneColor] = useState<string | null>(null)
+  const [ink, setInk] = useState<NavInk>('dark')
 
   useEffect(() => {
     function syncWithScroll() {
@@ -26,9 +34,48 @@ export default function SiteNav() {
     return () => window.removeEventListener('scroll', syncWithScroll)
   }, [])
 
+  // The pill takes the colour of whatever section passes under its centre line.
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header) return
+    const navHeader: HTMLElement = header
+    let frame = 0
+
+    function syncTone() {
+      frame = 0
+      let host: HTMLElement | null = null
+      for (const element of document.elementsFromPoint(window.innerWidth / 2, NAV_LINE_Y)) {
+        if (navHeader.contains(element)) continue
+        host = element.closest<HTMLElement>('[data-nav-tone]')
+        break
+      }
+      // White gaps between sections keep the last colour; only the top of the page returns the pill to white.
+      if (host) {
+        setToneColor(host.dataset.navTone ?? null)
+        setInk(host.dataset.navInk === 'light' ? 'light' : 'dark')
+      } else if (window.scrollY < TOP_RESET_PX) {
+        setToneColor(null)
+        setInk('dark')
+      }
+    }
+
+    function scheduleSync() {
+      if (!frame) frame = requestAnimationFrame(syncTone)
+    }
+
+    scheduleSync()
+    window.addEventListener('scroll', scheduleSync, { passive: true })
+    window.addEventListener('resize', scheduleSync)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', scheduleSync)
+      window.removeEventListener('resize', scheduleSync)
+    }
+  }, [path])
+
   return (
-    <header className={styles.header} data-collapsed={collapsed || undefined}>
-      <nav className={styles.pill} aria-label="Main">
+    <header ref={headerRef} className={styles.header} data-collapsed={collapsed || undefined} data-ink={ink}>
+      <nav className={styles.pill} aria-label="Main" style={toneColor ? ({ '--nav-tone': toneColor } as CSSProperties) : undefined}>
         <RouteLink className={styles.home} to="/" aria-label="Numen Art, home">
           <BiomorphicMark className={styles.mark} />
         </RouteLink>

@@ -9,6 +9,7 @@
 }
 
 .pill {
+  --nav-tone: #fff;
   pointer-events: auto;
   display: flex;
   align-items: center;
@@ -21,10 +22,15 @@
   padding: 0 15px 0 8px;
   border: 1px solid rgb(0 0 0 / 0.05);
   border-radius: 19px;
-  background: rgb(255 255 255 / 0.8);
+  background: color-mix(in srgb, var(--nav-tone) 82%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  transition: max-width 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: max-width 450ms cubic-bezier(0.16, 1, 0.3, 1), background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+  animation: pill-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+}
+
+:global(html[data-intro]) .pill {
+  animation-play-state: paused;
 }
 
 .home {
@@ -66,7 +72,7 @@
 
 .home:focus-visible,
 .link:focus-visible {
-  outline: 2px solid #000;
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
@@ -76,6 +82,22 @@
 
 .comma {
   opacity: 0.4;
+}
+
+.header[data-ink='light'] .pill {
+  border-color: rgb(255 255 255 / 0.16);
+  color: #fff;
+}
+
+.header[data-ink='light'] .link,
+.header[data-ink='light'] .comma {
+  opacity: 0.62;
+}
+
+.header[data-ink='light'] .link:hover,
+.header[data-ink='light'] .link:focus-visible,
+.header[data-ink='light'] .link[aria-current='page'] {
+  opacity: 1;
 }
 
 @media (min-width: 768px) {
@@ -88,5 +110,13 @@
   .pill,
   .link {
     transition: none;
+    animation: none;
+  }
+}
+
+@keyframes pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
   }
 }

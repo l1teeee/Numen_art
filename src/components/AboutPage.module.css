@@ -42,15 +42,65 @@
 }
 
 .practiceBox {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 280px;
-  padding: 9px 15px 15px;
+  aspect-ratio: 5 / 4;
+  padding: 12px 15px 15px;
+  overflow: hidden;
   background: var(--editorial-grey);
+  color: #fff;
+}
+
+/* Dark only at the top and the bottom, so the white text reads over any clip while its middle stays clear. */
+.practiceBox::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.45), transparent 35%, transparent 60%, rgb(0 0 0 / 0.5));
+  pointer-events: none;
+}
+
+.practiceBox .practiceMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.practiceFoot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.credit {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.credit:hover,
+.credit:focus-visible {
+  text-decoration: underline;
+}
+
+.credit:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .practiceName {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -76,6 +126,15 @@
   letter-spacing: 0;
 }
 
+.practiceBox .number {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.practiceLine {
+  margin: 0;
+  color: rgb(255 255 255 / 0.85);
+}
+
 .quietText {
   margin: 0;
   color: rgb(0 0 0 / 0.4);
@@ -91,7 +150,7 @@
 .band {
   display: flex;
   flex-direction: column;
-  gap: var(--section-space);
+  gap: 60px;
   padding-top: var(--editorial-gap);
   padding-bottom: var(--section-space);
   background: var(--editorial-grey);
@@ -108,26 +167,63 @@
   max-width: var(--editorial-width);
   margin-inline: auto;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 50px 17px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
   margin-block: 0;
   padding: 0 0 var(--section-space);
   list-style: none;
 }
 
 .step {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
+  padding-left: 36px;
 }
 
-.stepBox {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  aspect-ratio: 4 / 5;
-  padding: 12px;
-  background: var(--editorial-grey);
+/* The process line: a quiet track, and a black stroke that draws itself as each step arrives. */
+.step::before,
+.step::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: -46px;
+  left: 9px;
+  width: 1px;
+}
+
+.step::before {
+  background: rgb(0 0 0 / 0.15);
+}
+
+.step::after {
+  background: #000;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--reveal-delay, 0ms) + 150ms);
+}
+
+.step[data-revealed]::after {
+  transform: none;
+}
+
+.step:last-child::before,
+.step:last-child::after {
+  display: none;
+}
+
+.stepNumber {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+  transition: color 600ms ease calc(var(--reveal-delay, 0ms) + 400ms);
+}
+
+.step[data-revealed] .stepNumber {
+  color: #000;
 }
 
 .stepName {
@@ -172,10 +268,46 @@
 
   .steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .step {
+    padding-top: 36px;
+    padding-left: 0;
+  }
+
+  .step::before,
+  .step::after {
+    top: 9px;
+    right: -17px;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .step::after {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .step:last-child::before,
+  .step:last-child::after {
+    display: block;
+    right: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .step::after {
+    transform: none;
+    transition: none;
+  }
+
+  .stepNumber {
+    transition: none;
+  }
+
   .parentLink {
     transition: none;
   }

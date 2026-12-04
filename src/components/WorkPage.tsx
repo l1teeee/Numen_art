@@ -4,6 +4,7 @@ import ContactBanner from './ContactBanner'
 import PageIntro from './PageIntro'
 import ProjectCard from './ProjectCard'
 import ProjectRow from './ProjectRow'
+import Reveal from './Reveal'
 import StudioLine from './StudioLine'
 import { PROJECTS, STYLE_GROUPS, type Project, type StyleGroup } from './projects'
 import styles from './WorkPage.module.css'
@@ -44,6 +45,7 @@ export default function WorkPage() {
         </h1>
       </PageIntro>
       <BlockStack flush>
+        <h2 className="visually-hidden">Projects</h2>
         {inGroups(projects).map(([lead, ...pair], index) => (
           <Fragment key={lead.name}>
             <ProjectRow project={lead} layout="wide" />
@@ -56,7 +58,7 @@ export default function WorkPage() {
             )}
           </Fragment>
         ))}
-        <ContactBanner />
+        <Reveal variant="curtain"><ContactBanner /></Reveal>
       </BlockStack>
     </>
   )

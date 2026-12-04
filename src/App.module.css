@@ -6,3 +6,27 @@
   min-height: 100svh;
   background: #fff;
 }
+
+.main:focus {
+  outline: none;
+}
+
+.page {
+  animation: page-in 600ms ease both;
+}
+
+:global(html[data-intro]) .page {
+  animation-play-state: paused;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+}

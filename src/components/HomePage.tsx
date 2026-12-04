@@ -1,11 +1,14 @@
 import Hero from './Hero'
 import BlockStack from './BlockStack'
 import ContactBanner from './ContactBanner'
-import MoreWork from './MoreWork'
 import ProjectNames from './ProjectNames'
 import ProjectRow from './ProjectRow'
+import Reveal from './Reveal'
+import RouteLink from './RouteLink'
 import StudioBlock from './StudioBlock'
-import { FEATURED_PROJECTS } from './projects'
+import WordsIn from './WordsIn'
+import { FEATURED_PROJECTS, PROJECTS } from './projects'
+import styles from './HomePage.module.css'
 
 const ROW_LAYOUTS = ['wide', 'half'] as const
 
@@ -22,12 +25,15 @@ export default function HomePage() {
       <BlockStack>
         <h2 className="visually-hidden">Featured work</h2>
         {renderRows(0, 3)}
-        <ProjectNames />
+        <Reveal><ProjectNames /></Reveal>
         {renderRows(3, 5)}
-        <StudioBlock />
+        <Reveal variant="curtain"><StudioBlock /></Reveal>
         {renderRows(5)}
-        <MoreWork />
-        <ContactBanner />
+        <Reveal className={styles.allWork}>
+          <h2 className={styles.allWorkLine}><WordsIn text={`${PROJECTS.length} projects in four styles.`} /></h2>
+          <RouteLink className={styles.allWorkLink} to="/work">See all work</RouteLink>
+        </Reveal>
+        <Reveal variant="curtain"><ContactBanner /></Reveal>
       </BlockStack>
     </>
   )

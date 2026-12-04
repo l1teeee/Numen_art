@@ -4,6 +4,11 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: rgb(0 0 0 / 0.4);
+  animation: reel-in 1400ms cubic-bezier(0.16, 1, 0.3, 1) 250ms both;
+}
+
+:global(html[data-intro]) .reel {
+  animation-play-state: paused;
 }
 
 /* The outgoing clip stays opaque under the incoming one until its fade ends, so the ground never shows through. */
@@ -25,6 +30,9 @@
 }
 
 .tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   z-index: 2;
   background: rgb(0 0 0 / 0.05);
 }
@@ -36,8 +44,24 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reel {
+    animation: none;
+  }
+
   .clip,
   .clipActive {
     transition: none;
+  }
+}
+
+@keyframes reel-in {
+  from {
+    opacity: 0;
+    clip-path: inset(10% 0 0 0);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0);
   }
 }

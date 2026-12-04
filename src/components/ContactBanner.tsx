@@ -1,4 +1,5 @@
 import ImageTrail from './ImageTrail'
+import { navTone, NAV_TONE_ACCENT } from './navTone'
 import { CONTACT_EMAIL } from './studio'
 import styles from './ContactBanner.module.css'
 
@@ -6,7 +7,7 @@ const TRAIL_IMAGES = ['look', 'mimo', 'ria', 'elipse', 'bruk', 'brut', 'geo', 't
 
 export default function ContactBanner() {
   return (
-    <a className={styles.banner} href={`mailto:${CONTACT_EMAIL}`}>
+    <a className={styles.banner} href={`mailto:${CONTACT_EMAIL}`} {...navTone(NAV_TONE_ACCENT, 'light')}>
       <ImageTrail images={TRAIL_IMAGES} />
       <span className={styles.content}>
         <span className={styles.text}>

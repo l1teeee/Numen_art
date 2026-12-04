@@ -1,0 +1,42 @@
+.allWork {
+  width: calc(100% - var(--editorial-gap) * 2);
+  max-width: var(--editorial-width);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.allWorkLine {
+  margin: 0;
+  max-width: 400px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.allWorkLink {
+  padding-block: 3px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.4;
+  transition: opacity 300ms ease;
+}
+
+.allWorkLink:hover,
+.allWorkLink:focus-visible {
+  opacity: 1;
+}
+
+.allWorkLink:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .allWorkLink {
+    transition: none;
+  }
+}

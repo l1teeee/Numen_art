@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { HERO_CLIPS } from './heroClips'
+import { navTone, NAV_TONE_DARK } from './navTone'
 import { playIfAllowed } from './playIfAllowed'
 import styles from './HeroReel.module.css'
 
@@ -47,13 +48,14 @@ export default function HeroReel() {
   }
 
   return (
-    <div className={styles.reel} ref={reelRef} aria-hidden="true">
+    <div className={styles.reel} ref={reelRef} aria-hidden="true" {...navTone(NAV_TONE_DARK, 'light')}>
       {HERO_CLIPS.map((name, index) => {
         const file = isMobile ? `${name}-mobile` : name
         const isActive = index === activeIndex
         return (
           <video
             key={name}
+            data-intro-wait={isActive || undefined}
             ref={(video) => { videoRefs.current[index] = video }}
             className={isActive ? `${styles.clip} ${styles.clipActive}` : styles.clip}
             src={allowVideo ? `/media/${file}.mp4` : undefined}
@@ -66,7 +68,7 @@ export default function HeroReel() {
           />
         )
       })}
-      <div className={`${styles.tint} video-blur`} />
+      <div className={styles.tint} />
     </div>
   )
 }
